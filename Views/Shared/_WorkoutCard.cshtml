@@ -1,0 +1,34 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model WorkoutCardViewModel
+<div class="col-lg-4">
+    <div class="card" style="width: 18rem;">
+        <img class="card-img-top" src="@Model.ImageUrl" alt="Card image cap">
+        <div class="card-body">
+            <h5 class="card-title" style="justify-content: space-between">
+                @Model.WorkoutName @if(Model.IsCompleted) {
+                <span class="badge bg-success">✅</span>
+            }
+            </h5>
+            <p class="card-text">Duration: @Model.DurationMins mins</p>
+            <p class="card-text">Calories Burned: @Model.CaloriesBurned</p>
+            <p class="card-text">
+                Difficulty: @if(Model.Difficulty == DifficultyLevel.Easy) {
+                <span class="badge bg-success">Easy</span>
+            } else if (Model.Difficulty == DifficultyLevel.Medium)
+            {
+                <span class="badge bg-warning">Medium</span>
+            }
+            else if (Model.Difficulty == DifficultyLevel.Hard)
+            {
+                <span class="badge bg-danger">Hard</span>
+            }
+        </p>
+        @if (!Model.IsCompleted)
+        {
+            <button class="card-text">Mark Complete</button>
+        }
+        </div>
+    </div>
+</div>

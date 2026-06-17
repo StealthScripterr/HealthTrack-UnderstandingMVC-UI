@@ -1,0 +1,19 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@using HealthTrack_UnderstandingMVC_UI.ViewComponents
+@model IEnumerable<WorkoutCardViewModel>
+@{
+    ViewData["Title"] = "My Dashboard";
+    var isWeekend = DateTime.Now.DayOfWeek == DayOfWeek.Saturday
+                 || DateTime.Now.DayOfWeek == DayOfWeek.Sunday;
+
+    ViewData["IsWeekendMode"] = isWeekend;
+}
+<vc:streak-counter show-flame="false" />
+<div class="row">
+        @foreach(var card in Model)
+        {
+            <partial name="_WorkoutCard" model="card" />
+        }
+</div>

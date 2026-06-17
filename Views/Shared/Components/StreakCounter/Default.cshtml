@@ -1,0 +1,13 @@
+﻿@model StreakCounterViewModel
+
+<div class="streak-counter">
+    <button type="button" class="btn btn-primary position-relative">
+        Counter <span class="badge text-bg-secondary">@Model.Count</span>
+        
+            @if(Model.ShowFlame)
+            {
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">🔥</span>
+            }
+            <span class="visually-hidden">@Model.Description</span>
+    </button>
+</div>
