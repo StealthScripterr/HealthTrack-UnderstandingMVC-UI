@@ -150,3 +150,97 @@ Controllers
 ```
 
 ---
+
+
+## Noted — Moving Forward
+
+Since the assignment is complete and running on your end, I'll trust your implementation and move to the Interview FAQ.
+
+If any question below exposes a gap, we'll trace it back to the relevant chunk.
+
+---
+
+# INTERVIEW FAQ CHUNK
+
+## 📋 FULL INDEX (Always Visible)
+
+| # | Chunk | Status |
+|---|-------|--------|
+| **1** | Layout Views — Foundations | ✅ |
+| **2** | Layout Views — Advanced Wiring | ✅ |
+| **3** | Nested Layout Views | ✅ |
+| **4** | Partial Views | ✅ |
+| **5** | View Components — Foundations | ✅ |
+| **6** | View Components — Advanced | ✅ |
+| **H** | Hands-On Practice | ✅ |
+| **A** | Assignment | ✅ |
+| **I** | 👉 **Interview FAQ** | 10 senior-level questions |
+| **R** | Quick Revision | 10 cold-recall questions |
+
+---
+
+## 📐 Rules
+
+```
+- Answer each question yourself first
+- I grade and refine after each answer
+- No looking back at notes
+- Answer like you're in a real interview
+- Type answers one question at a time OR all 10 together
+```
+
+---
+
+## 10 Interview Questions
+
+---
+
+**Q1.**
+> What is the difference between a Layout View and a Partial View? When would you choose one over the other?
+
+    Layout view - chrome, the template the outer shell of the page, has sections, can have nested layouts, and is invoked by setting Layout = "path" in a view or _ViewStart. 
+    Partial view - reusable chunk of UI that can be rendered inside any view or layout, does not have sections, cannot have nested layouts, and is invoked by @Html.Partial("path", model) or @await Html.PartialAsync("path", model). You choose a layout when you want to define the overall structure of a page and reuse it across multiple views. You choose a partial view when you want to encapsulate a specific piece of UI that can be reused within different views or layouts.
+
+**Q2.**
+> What does `_ViewStart.cshtml` do, and what happens if you have one at the root `Views/` folder AND one inside `Views/Admin/`?
+
+    `_ViewStart.cshtml` is executed before any view is rendered and is typically used to set the `Layout` property for views. If you have one at the root `Views/` folder, it applies to all views unless overridden. If you have another `_ViewStart.cshtml` inside `Views/Admin/`, it will override the root `_ViewStart.cshtml` for views within the `Admin` folder.
+
+**Q3.**
+> A teammate reports that a `@section Scripts` defined in a view is not executing in the browser. The layout has `@RenderSection("Scripts", required: false)`. What are the three possible causes you'd investigate?
+
+---
+
+**Q4.**
+> What is the difference between `required: true` and `required: false` on `RenderSection`? Give a real-world example of when you'd use each.
+
+---
+
+**Q5.**
+> Why can't a Partial View fetch its own data from a database? How does a View Component solve this?
+
+---
+
+**Q6.**
+> A View Component is not rendering when using `<vc:my-component />` Tag Helper syntax, but works fine with `@await Component.InvokeAsync("MyComponent")`. What is the cause and fix?
+
+---
+
+**Q7.**
+> What properties does the `ViewComponent` base class expose directly, and why does this matter in production code?
+
+---
+
+**Q8.**
+> You have a three-level layout chain: `View → _DashboardLayout → _AdminLayout → _Layout`. A `@section Scripts` defined in the View needs to reach `_Layout`. Walk through exactly what needs to happen at each level.
+
+---
+
+**Q9.**
+> What is the difference between `PartialViewResult` and `ViewComponentResult` when returned from a controller? When would you use each?
+
+---
+
+**Q10.**
+> A junior dev uses `double` for a `Price` property in a ViewModel. You raise a PR comment blocking it. Explain your reasoning — what specific problem does `double` cause with monetary values, and what is the correct type?
+

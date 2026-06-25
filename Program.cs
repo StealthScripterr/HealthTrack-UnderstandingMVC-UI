@@ -1,7 +1,23 @@
+using HealthTrack_UnderstandingMVC_UI.Data;
+using HealthTrack_UnderstandingMVC_UI.Models;
+using HealthTrack_UnderstandingMVC_UI.Services;
+using HealthTrack_UnderstandingMVC_UI.Services.Interface;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("SQLServerIdentityConnection")));
+
+builder.Services.AddIdentity<AppUser, AppRole>()
+    .AddEntityFrameworkStores<AppDbContext>();
+
+// Register token validation service
+builder.Services.AddScoped<ITokenValidationService, TokenValidationService>();
 
 builder.Services.AddDistributedMemoryCache(); // ← THIS is commonly missed
 builder.Services.AddSession(options =>
@@ -27,6 +43,7 @@ app.UseStaticFiles();
 app.UseRouting();
 app.UseSession();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
